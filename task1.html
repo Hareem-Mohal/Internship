@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">    
+    <header>
+        <title>Converter</title>
+    </header>
+    <body>
+   <script>
+    
+function check(val) {
+    if (typeof val !== 'number' || val <= 0) {
+        console.error('Please enter a valid number');
+        return false;
+    }
+    return true;
+}
+
+function kmToMiles(val) {
+ if (check(val)) {
+    return val * 0.621371;
+}
+else {console.log('Invalid input');
+}
+}
+
+function celcuisToFahrenheit(val) {
+    if (check(val)) {
+        return (val * 9/5) + 32;
+    }
+    else {console.log('Invalid input');
+    }
+}
+
+function secondsToHSM(val) {
+    if (check(val)) {
+        let hours = Math.floor(val / 3600);
+        let minutes = Math.floor((val % 3600) / 60);
+        let seconds = val % 60;
+        let hsm= String(hours) + ':' + String(minutes) + ':' + String(seconds);
+        return hsm;
+    }
+    else {console.log('Invalid input');
+    }
+}
+
+
+console.log(kmToMiles(10));
+console.log(celcuisToFahrenheit(25));
+console.log(secondsToHSM(5903));
+
+   </script>
+    </body>
+</html>
