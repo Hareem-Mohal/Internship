@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Day2Task1</title>
+</head>
+<body>
+<script>
+    const employees = [
+  { name: "Ali", age: 28, dept: "Engineering", salary: 75000 },
+  { name: "Sara", age: 34, dept: "Marketing", salary: 65000 },
+  { name: "Bilal", age: 25, dept: "Engineering", salary: 60000 },
+  { name: "Hira", age: 30, dept: "Design", salary: 70000 },
+  { name: "Usman", age: 40, dept: "Engineering", salary: 95000 }
+];   
+
+function getEmpNames(employees) {
+  const empnames = employees.map(employee => employee.name);
+  return empnames;
+}
+
+console.log(getEmpNames(employees));
+function getEngemployees(employees) {
+  const engEmployees = employees.filter(employee => employee.dept === "Engineering");
+  return engEmployees;
+}
+
+console.log(getEngemployees(employees));
+
+function getTotalsalary(employees) {
+  const totalSalary = employees.reduce((totalSal, employee) => totalSal + employee.salary, 0);
+  return totalSalary;
+}
+
+console.log(getTotalsalary(employees));
+
+function findhira(employees) {
+  const hira = employees.find(employee => employee.name === "Hira");
+  return hira;
+}
+
+console.log(findhira(employees));
+
+function sortempbyage(employees) {
+  const sortbyage = employees.sort((a, b) => a.age - b.age);
+  return sortbyage;
+}
+console.log(sortempbyage(employees));
+
+function checksalary(employees) {
+  const Salary = employees.some(employee => employee.salary > 90000);
+  return Salary;
+}
+console.log(checksalary(employees));
+
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Day2 Task2</title>
+</head>
+<body>
+<label>Please enter a number or string:</label>
+<input type="text" id="value">
+<label>Choose an operation:</label>
+<select id="operation">
+    <option value="Select">Select</option>
+    <option value="Palindrome">Palindrome</option>
+    <option value="Factorial">Factorial</option>
+    <option value="ReverseString">Reverse String</option>
+    <option value="PrimeNumCheck">Prime Number Check</option>
+    <option value="SumDigits">Sum of Digits</option>
+</select>
+<button onclick="Operation()">Submit</button>
+<script>
+function Operation() {
+    const value = document.getElementById("value").value;
+    const operation = document.getElementById("operation").value;
+    if(operation === "Palindrome") {
+       const result = isPalindrome(value);
+       console.log(result);
+    } 
+    
+    else if(operation === "Factorial") {
+        const num = parseInt(value);
+        const result = factorial(num);
+        console.log(result);
+    }
+      else if(operation === "ReverseString") {
+        const result = reverseString(value);
+        console.log(result);
+    }
+    else if(operation === "PrimeNumCheck") {
+        const num = parseInt(value);
+        const result = isPrime(num);
+        console.log(result);
+    }
+    else if(operation === "SumDigits") {
+        const result = sumOfDigits(parseInt(value));
+        console.log(result);
+    }
+}
+
+function isPalindrome(str) {
+    const reversed = str.split('').reverse().join('');
+    return str === reversed;
+}
+
+function factorial(n) {
+    if(n < 0) return undefined;
+    let result = 1;
+    for(let i = 1; i <= n; i++) {
+        result *= i;
+    }
+    return result;
+}
+
+function reverseString(str) {
+    return str.split('').reverse().join('');
+}
+
+function isPrime(num) {
+    num = parseInt(num);
+    if(num <= 0)
+     return false;
+   else 
+   num % 2 === 0 
+    return true;
+}
+
+function sumOfDigits(num) {
+   let sum=0;
+    while(num>0){
+        sum += num%10;
+        num = Math.floor(num/10);}
+    return sum;
+}
+</script>
+</body>
+</html>
