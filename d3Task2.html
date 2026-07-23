@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Task 2</title>
+</head>
+<body>
+    <script>
+        function createCounter() {
+            let count = 0;
+         function increaseCounter() {
+                count++;
+                console.log(count);
+            }
+        function decreaseCounter() {
+                count--;
+                console.log(count);
+            }
+        function getCounter() {
+                console.log(count);
+            }
+        return {
+                increaseCounter,
+                decreaseCounter,
+                getCounter
+            };
+        }
+
+        let counter = createCounter();
+        counter.increaseCounter();
+        counter.increaseCounter();
+        counter.decreaseCounter();
+        counter.getCounter();
+
+
+    const person = {
+        name: "Hareem",
+        age: 20,
+        greet: function() {
+            console.log(`Hello, my name is ${this.name} and I am ${this.age} years old.`);
+        }
+    };
+
+    person.greet();
+
+    function debounce(fn, delay){
+        let timer;
+        return function(...args){
+            clearTimeout(timer);
+            timer = setTimeout(()=>{
+                fn.apply(this,args);
+            },delay);
+        }
+    }
+
+
+    function search(text){
+
+    console.log("Searching:", text);
+
+}
+
+const searches = debounce(search,1000);
+
+searches("H");
+
+searches("Ha");
+
+searches("Har");
+
+searches("Hareem");
+
+    </script>
+</body>
+</html>
