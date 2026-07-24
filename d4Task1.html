@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script src="products.js"></script>
+    <script>
+
+        console.log(products);
+        function getName(){
+            return products.map(product => product.name);
+        }
+        console.log(getName());
+
+        function getElectronics(){
+            return products.filter(product => product.category === "Electronics");
+        }
+        console.log(getElectronics());
+        function totalPrice(){
+            return products.reduce((total,product) => total + product.price , 0);
+        }
+
+        console.log(totalPrice());
+
+    function findMonitor(){
+        return products.find(product => product.name === "Monitor");
+
+    }
+
+    console.log(findMonitor());
+
+    function sortByPrice(){
+        return products.sort((a,b)=> b.price - a.price);
+    }
+    console.log(sortByPrice());
+
+    function outOfStock(){
+        return products.some(product => product.inStock === false);
+    }
+
+    console.log(outOfStock());
+
+    function findFurniture(){
+        return products.filter(product => product.category === "Furniture");
+    }
+    console.log(findFurniture());
+
+    function getNameAndPrice(){
+        const productInfo = [];
+        products.forEach(product => {
+            productInfo.push({name: product.name, price: product.price});
+        });
+        return productInfo;
+    }
+    console.log(getNameAndPrice());
+    </script>
+</body>
+</html>

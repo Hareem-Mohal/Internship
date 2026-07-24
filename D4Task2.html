@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CallBacks</title>
+</head>
+<body>
+<script>
+    function getUserCallback(id, callback){
+        setTimeout(() => {
+            const user = { id : id, name: "Hareem"}
+            callback(user);
+        }, 1000)
+    }
+
+    console.log("Before calling getUserCallback");
+    getUserCallback(1, (user) => {
+        console.log("User data received:", user);
+    });
+
+    //using promises 
+    function getUserPromise(id){
+        return new Promise((resolve,reject) => {
+            setTimeout(() => {
+                const user = { id : id, name: "Hareem"}
+                resolve(user);
+            }, 1000)
+        })
+    }
+
+    console.log("Before calling getUserPromise");
+    getUserPromise(1).then((user) =>{
+        console.log("User1 data received:", user);
+    }).then(() => { return getUserPromise(2);
+    }).then((user) => {
+        console.log("User2 data received:", user);
+    }).then(() => { return getUserPromise(3);
+    }).then((user) => {
+        console.log("User3 data received:", user);
+    }).catch((error) => {
+        console.error("Error:", error);
+    });
+</script>
+</body>
+</html>
